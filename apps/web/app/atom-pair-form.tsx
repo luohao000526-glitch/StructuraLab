@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeftRight, Search } from "lucide-react";
 import { atomName, type AtomOptions, type DistanceParameters, type SourceAtom } from "./iteration-types";
+import { atomOccupancy } from "./atom-occupancy";
 
 function AtomPicker({ label, atoms, modelId, index, change, disabled }: { label: string; atoms: SourceAtom[]; modelId: string; index: number; change: (index: number) => void; disabled: boolean }) {
   const [chainKey, setChainKey] = useState(""); const [residueKey, setResidueKey] = useState(""); const [search, setSearch] = useState("");
@@ -17,8 +18,8 @@ function AtomPicker({ label, atoms, modelId, index, change, disabled }: { label:
   return <fieldset className="atom-picker" disabled={disabled}><legend>原子 {label}</legend><label>完整链<select aria-label={`原子 ${label} 完整链`} value={chainKey} disabled={!modelId} onChange={event => { setChainKey(event.target.value); setResidueKey(""); setSearch(""); change(0); }}><option value="">选择完整链</option>{chains.map(atom => <option key={atom.chain_key} value={atom.chain_key}>auth {atom.auth_asym_id || "∅"} · label {atom.label_asym_id ?? "∅"} · segment {atom.segment_index}</option>)}</select></label>
     <label className="atom-search"><Search size={14} /><input aria-label={`搜索原子 ${label} 残基`} placeholder="残基编号 / 组分 ID" value={search} disabled={!chainKey} onChange={event => setSearch(event.target.value)} /></label>
     <label>源残基<select aria-label={`原子 ${label} 残基`} value={residueKey} disabled={!chainKey} onChange={event => { setResidueKey(event.target.value); change(0); }}><option value="">选择明确的残基记录</option>{visible.map(atom => <option key={atom.residue_key} value={atom.residue_key}>{atom.auth_seq_id || "∅"}{atom.insertion_code} {atom.comp_id} · label {atom.label_seq_id ?? "∅"}</option>)}</select></label>{filtered.length > 200 && <small>最多展示 200 个匹配残基，请搜索编号缩小范围。</small>}
-    <label>原子记录<select aria-label={`原子 ${label} 记录`} value={selected?.source_atom_index || ""} disabled={!residueKey} onChange={event => change(Number(event.target.value))}><option value="">选择一个源原子记录</option>{candidates.map(atom => <option key={atom.source_atom_index} value={atom.source_atom_index}>#{atom.source_atom_index} · {atom.name} · alt {atom.altloc || "∅"} · {atom.element} · serial {atom.serial ?? "∅"}</option>)}</select></label>
-    {selected && <div className="atom-choice" data-testid={`distance-atom-${label.toLowerCase()}`} data-source-index={selected.source_atom_index}><strong>{atomName(selected)}</strong><p>auth atom {selected.auth_atom_id ?? "∅"} · label atom {selected.label_atom_id ?? "∅"}</p><code>({selected.x}, {selected.y}, {selected.z}) Å</code><small>{selected.source_row_kind} {selected.source_row} · 源序号 {selected.source_atom_index}</small></div>}
+    <label>原子记录<select aria-label={`原子 ${label} 记录`} value={selected?.source_atom_index || ""} disabled={!residueKey} onChange={event => change(Number(event.target.value))}><option value="">选择一个源原子记录</option>{candidates.map(atom => <option key={atom.source_atom_index} value={atom.source_atom_index}>#{atom.source_atom_index} · {atom.name} · alt {atom.altloc || "∅"} · {atomOccupancy(atom.occupancy)} · {atom.element} · serial {atom.serial ?? "∅"}</option>)}</select></label>
+    {selected && <div className="atom-choice" data-testid={`distance-atom-${label.toLowerCase()}`} data-source-index={selected.source_atom_index}><strong>{atomName(selected)}</strong><p>auth atom {selected.auth_atom_id ?? "∅"} · label atom {selected.label_atom_id ?? "∅"} · {atomOccupancy(selected.occupancy)}</p><code>({selected.x}, {selected.y}, {selected.z}) Å</code><small>{selected.source_row_kind} {selected.source_row} · 源序号 {selected.source_atom_index}</small></div>}
   </fieldset>;
 }
 

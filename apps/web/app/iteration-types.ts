@@ -8,7 +8,7 @@ export type SourceAtom = {
   serial: string | number | null; auth_asym_id: string; label_asym_id: string | null; auth_seq_id: string; label_seq_id: string | null;
   insertion_code: string; auth_comp_id: string | null; label_comp_id: string | null; comp_id: string;
   name: string; auth_atom_id: string | null; label_atom_id: string | null; altloc: string; element: string; group_pdb: string; kind: string;
-  x: number; y: number; z: number; raw_coordinates?: unknown; source_fields?: Record<string, unknown>;
+  x: number; y: number; z: number; occupancy?: number | null; raw_coordinates?: unknown; source_fields?: Record<string, unknown>;
 };
 export type AtomModel = { model_id: string; model_index: number; atom_count: number; viewer_compatible?: boolean; viewer_unavailable_reason?: string | null };
 export type AtomOptions = { schema_version: number; input: { sha256: string; format: string; atom_count: number; file_id?: string }; models: AtomModel[]; atoms: SourceAtom[]; warnings?: string[] };

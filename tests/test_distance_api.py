@@ -97,6 +97,61 @@ def test_real_distance_exports_provenance_and_restart(tmp_path, filename):
             assert client.get(result["raw_url"]).content == result_bytes[result["name"]]
 
 
+@pytest.mark.parametrize("fmt", ["pdb", "cif"])
+def test_1a6m_alternates_keep_selected_row_and_occupancy_after_restart(tmp_path, fmt):
+    # Three coordinate records reformatted from the public RCSB PDB-101 example:
+    # https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/dealing-with-coordinates
+    # These truncated fixtures test software, not biological contacts.
+    rows = [(64, "CA", "", 6.475, 12.812, 23.418, 1.00, 8.84, "C"),
+            (73, "OE1", "A", 7.688, 9.392, 24.214, 0.57, 19.54, "O"),
+            (74, "OE1", "B", 5.419, 10.767, 26.918, 0.43, 17.46, "O")]
+    if fmt == "pdb":
+        content = ("".join(
+            f"ATOM  {serial:5d} {name:>4}{alt or ' '}GLN A{8:4d}    "
+            f"{x:8.3f}{y:8.3f}{z:8.3f}{occupancy:6.2f}{b:6.2f}          {element:>2}  \n"
+            for serial, name, alt, x, y, z, occupancy, b, element in rows
+        ) + "END\n").encode()
+    else:
+        content = cif([
+            row(id=serial, label_atom_id=name, auth_atom_id=name, label_alt_id=alt or ".",
+                label_comp_id="GLN", auth_comp_id="GLN", label_asym_id="A", auth_asym_id="A",
+                label_seq_id=8, auth_seq_id=8, Cartn_x=x, Cartn_y=y, Cartn_z=z,
+                occupancy=occupancy, B_iso_or_equiv=b, type_symbol=element)
+            for serial, name, alt, x, y, z, occupancy, b, element in rows
+        ])
+
+    completed = []
+    with TestClient(create_app(tmp_path, start_worker=False)) as client:
+        file = upload(client, f"1A6M-Gln8-excerpt.{fmt}", content)
+        options = client.get(f"/api/files/{file['id']}/atom-options")
+        assert options.status_code == 200, options.text
+        assert [(value["name"], value["altloc"], value["occupancy"]) for value in options.json()["atoms"]] == [
+            ("CA", "", 1), ("OE1", "A", 0.57), ("OE1", "B", 0.43)
+        ]
+        for atom_index, alt, occupancy, expected in [(2, "A", 0.57, 3.7150), (3, "B", 0.43, 4.1889)]:
+            response = submit(client, file, parameters(1, atom_index))
+            assert response.status_code == 202, response.text
+            task = execute(client)
+            assert task["status"] == "completed", task.get("error")
+            result = {item["name"]: client.get(item["raw_url"]).content for item in task["results"]}
+            report = json.loads(result["distance.json"])
+            provenance = json.loads(result["provenance.json"])
+            assert report["distance_angstrom"] == pytest.approx(expected, abs=5e-5)
+            assert report["atom_a"]["altloc"] == ""
+            assert report["atom_b"]["source_atom_index"] == atom_index
+            assert (report["atom_b"]["altloc"], report["atom_b"]["occupancy"]) == (alt, occupancy)
+            assert provenance["selection"]["atom_b"] == report["atom_b"]
+            assert provenance["input"]["sha256"] == hashlib.sha256(content).hexdigest()
+            completed.append((task["id"], result))
+        assert client.get(f"/api/files/{file['id']}/download").content == content
+
+    with TestClient(create_app(tmp_path, start_worker=False)) as client:
+        for task_id, expected in completed:
+            task = client.get(f"/api/tasks/{task_id}").json()
+            assert task["status"] == "completed"
+            assert {item["name"]: client.get(item["raw_url"]).content for item in task["results"]} == expected
+
+
 @pytest.mark.parametrize("bad", [{}, parameters(True, 2), parameters(1.0, 2), parameters("1", 2), parameters(0, 2),
                                       parameters(1, 3), parameters(1, 1), parameters(1, 2, 1), parameters(1, 2, "7"),
                                       {**parameters(), "coordinates": [[0, 0, 0], [3, 4, 0]]}])

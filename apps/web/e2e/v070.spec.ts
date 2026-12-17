@@ -81,7 +81,10 @@ test('source ordinal atom selection preserves PDB TER, altloc, nonconsecutive mo
   expect(a.model_id).toBe('12'); expect(a.chain_key).not.toBe(b.chain_key);
   await enter(page, p.id, 'explorer'); await page.getByLabel('结构文件', { exact: true }).selectOption(file.id);
   await page.locator('.distance-workspace>summary').click(); await page.getByLabel('测距模型', { exact: true }).selectOption('12');
-  await selectAtom(page, 'A', a); await selectAtom(page, 'B', a); await expect(page.getByRole('button', { name: '创建测距任务', exact: true })).toBeDisabled();
+  await selectAtom(page, 'A', a);
+  await expect(page.getByLabel('原子 A 记录', { exact: true }).locator('option[value="11"]')).toHaveText(/alt A · 占有率 0[.]5/);
+  await expect(page.getByTestId('distance-atom-a')).toContainText('占有率 0.5');
+  await selectAtom(page, 'B', a); await expect(page.getByRole('button', { name: '创建测距任务', exact: true })).toBeDisabled();
   await selectAtom(page, 'B', b); const responsePromise = page.waitForResponse(response => response.url().endsWith('/api/tasks') && response.request().method() === 'POST');
   await page.getByRole('button', { name: '创建测距任务', exact: true }).click(); const original = await finished(request, (await (await responsePromise).json()).id);
   await expect(page.getByTestId('distance-value')).toHaveAttribute('data-distance', '12'); await distanceReady(page, 11, 16);
@@ -98,6 +101,11 @@ test('source ordinal atom selection preserves PDB TER, altloc, nonconsecutive mo
   await distanceReady(page, 11, 14); const all = await (await request.get(`/api/tasks?project_id=${p.id}`)).json(); expect(all).toHaveLength(2);
   expect(await (await request.get(`/api/tasks/${original.id}`)).json()).toEqual(original);
   await page.reload(); await distanceReady(page, 11, 14);
+  const endpoints = page.getByTestId('distance-result').locator('.distance-endpoints > div');
+  await expect(endpoints.nth(0)).toContainText('alt A');
+  await expect(endpoints.nth(1)).toContainText('alt B');
+  await expect(endpoints.nth(0)).toContainText('占有率 0.5');
+  await expect(endpoints.nth(1)).toContainText('占有率 0.5');
 });
 
 test('all seven tools expose readable locked-input drafts and cancel never queues a task', async ({ page, request }) => {
