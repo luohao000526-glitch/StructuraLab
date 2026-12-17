@@ -1,0 +1,56 @@
+{
+  "retrieved_at": "2026-11-13T19:09:24+0800",
+  "public_records": [
+    {
+      "accession": "P99999",
+      "url": "https://rest.uniprot.org/uniprotkb/P99999.fasta",
+      "sha256": "4468536173d1df186d6833ee029930edcfc177a4094e8908e1e9e58c336997cb",
+      "bytes": 183,
+      "header": ">sp|P99999|CYC_HUMAN Cytochrome c OS=Homo sapiens OX=9606 GN=CYCS PE=1 SV=2",
+      "length": 105
+    },
+    {
+      "accession": "P00004",
+      "url": "https://rest.uniprot.org/uniprotkb/P00004.fasta",
+      "sha256": "3e9e02eeb045402e5c0ff5d193622e00554d5955a8742a13576aade6ee353ae9",
+      "bytes": 185,
+      "header": ">sp|P00004|CYC_HORSE Cytochrome c OS=Equus caballus OX=9796 GN=CYCS PE=1 SV=2",
+      "length": 105
+    },
+    {
+      "accession": "P00044",
+      "url": "https://rest.uniprot.org/uniprotkb/P00044.fasta",
+      "sha256": "24306444764adabe3d7bdb50c3ab6a71faad43726929417b331096439b069092",
+      "bytes": 241,
+      "header": ">sp|P00044|CYC1_YEAST Cytochrome c isoform 1 OS=Saccharomyces cerevisiae (strain ATCC 204508 / S288c) OX=559292 GN=CYC1 PE=1 SV=2",
+      "length": 109
+    }
+  ],
+  "public_combination": {
+    "name": "cytochrome-c-public.fasta",
+    "sha256": "a3e74e0e4e22fd57af88e43c2b61c3aa724becc5ad278a1bfad0cc1fd3100d62",
+    "description": "Three public UniProt cytochrome c sequences, concatenated in accession list order; no sequence edits."
+  },
+  "synthetic": [
+    {
+      "name": "dna-iupac.fasta",
+      "sha256": "900a7bc7d7394d0f26828bcd5880953feba56a344fdb36236e93476409b193aa",
+      "description": "Artificial software-validation fixture, not experimental evidence"
+    },
+    {
+      "name": "protein-ambiguity.fasta",
+      "sha256": "1c983601856e92bf02c8902e212fefffdf4108c5bbeb4745352bcf840b65ecf2",
+      "description": "Artificial software-validation fixture, not experimental evidence"
+    },
+    {
+      "name": "protein-positions.fasta",
+      "sha256": "d666a9663513ef01383fe60aca022d88bc60f249df84866f89f6440f1238413e",
+      "description": "Artificial software-validation fixture, not experimental evidence"
+    },
+    {
+      "name": "rna-iupac.fasta",
+      "sha256": "61fcf0754466c1cc013b5d897b7fba1156d24a866a241f027c7620d7f93d07d8",
+      "description": "Artificial software-validation fixture, not experimental evidence"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test';
+
+test('format instrument opens a real file filter and quiet mode survives reload', async ({page,request})=>{
+  const project=await request.post('/api/projects',{data:{name:'交互验收 · 文件构成'}});
+  expect(project.status()).toBe(201);
+  const {id}=await project.json();
+  const attached=await request.post('/api/files',{multipart:{project_id:id,file:{name:'spectrum.fasta',mimeType:'text/plain',buffer:Buffer.from('>interaction_fixture\nACGT\n')}}});
+  expect(attached.status()).toBe(201);
+  await page.goto('/#dashboard');
+  await page.getByLabel('当前项目',{exact:true}).selectOption(id);
+  const meter=page.getByRole('region',{name:'项目文件构成'});
+  const format=meter.getByRole('button',{name:'查看 FASTA 文件，1 份'});
+  await format.focus();
+  await expect(meter).toHaveAttribute('data-active','fasta');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#files$/);
+  await expect(page.locator('.format-filters .selected')).toHaveText('FASTA');
+  await expect(page.getByTestId('file-list')).toContainText('spectrum.fasta');
+  await page.goto('/#settings');
+  const preference=page.getByRole('combobox',{name:'界面动效'});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(preference).toHaveValue('system');
+  await expect(page.locator('.page-heading')).toHaveCSS('animation-name','none');
+  await preference.selectOption('full');
+  await expect(page.locator('.page-heading')).toHaveCSS('animation-name','atlas-route-reveal');
+  await page.reload();
+  await expect(preference).toHaveValue('full');
+  await preference.selectOption('quiet');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.reload();
+  await expect(preference).toHaveValue('quiet');
+  await page.goto('/#dashboard');
+  await expect(page.locator('.page-heading')).toHaveCSS('animation-name','none');
+  await page.getByRole('button',{name:'残基定位',exact:true}).click();
+  await page.getByRole('slider',{name:'参考图残基'}).press('End');
+  await expect(page.locator('.plate-inspector output')).toContainText('ASN 46');
+});

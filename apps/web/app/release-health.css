@@ -1,0 +1,72 @@
+/* Adapt to the existing StructuraLab palette, including its high contrast dark theme. */
+.app-shell .health-panel { grid-column: 1 / -1; min-width: 0; }
+.health-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.health-columns > div { min-width:0; }
+.health-columns > div + div { border-inline-start:1px solid var(--rule); padding-inline-start:28px; }
+.health-columns h3 { margin:0 0 10px; color:var(--ink); font-size:16px; }
+.health-columns p,.backup-guidance li,.health-columns li { font: 13px/1.75 var(--font-ui); margin:10px 0 14px; color:var(--ink-soft); overflow-wrap:anywhere; }
+.health-actions,.health-summary,.file-row-tools,.same-content { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.health-actions { gap:18px; }
+.health-summary { margin-top:16px; border-inline-start:3px solid var(--plate); padding:11px 12px; color:var(--plate-deep); background:var(--plate-wash); font-size:13px; }
+.health-summary time { margin-inline-start:auto; font:12px var(--font-mono); }
+.health-summary[data-failed=true] { border-color:#b84c20; background:var(--paper-sunk); color:#8a3210; }
+.health-columns .health-warning { color:#8a3210; }
+[data-theme=dark] .health-summary[data-failed=true],[data-theme=dark] .health-columns .health-warning { color:#ffbf93; }
+.health-columns ul,.backup-guidance ol { padding-inline-start:20px; }
+.health-ledger { margin:6px 0 0; }
+.health-ledger>div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.health-ledger dt,.health-ledger dd { font:13px/1.55 var(--font-ui); color:var(--ink-soft); }
+.health-ledger dd { margin:0; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+.backup-guidance { margin-top:22px; border-top:1px solid var(--rule); padding-top:15px; color:var(--ink); }
+.backup-guidance summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--plate-deep); line-height:2; }
+.backup-guidance svg { vertical-align:middle; margin:0 7px; }
+.backup-guidance code { font:12px var(--font-mono); color:var(--ink); overflow-wrap:anywhere; }
+.app-shell .settings-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.app-shell .settings-card { min-width:0; overflow-wrap:anywhere; }
+.app-shell .settings-card .settings-note { color:var(--ink-soft); }
+.app-shell .file-toolbar { flex-wrap:wrap; }
+.app-shell .same-content { padding:9px 20px; border-top:1px solid var(--rule); color:var(--ink-soft); font-size:12px; }
+.same-content .text-button { color:var(--plate-deep); min-height:32px; }
+.same-content .text-button[aria-pressed=true] { background:var(--plate-wash); border-radius:5px; padding-inline:10px; }
+.app-shell .file-row-tools { flex-wrap:nowrap; gap:6px; white-space:nowrap; justify-content:flex-end; }
+.file-row-tools .text-button { min-height:34px; color:var(--plate-deep); }
+.app-shell .file-name .file-copies { color:var(--plate-deep); font-weight:600; white-space:nowrap; }
+.app-shell .files-panel .table-scroll { max-height:clamp(330px,63vh,790px); overflow:auto; }
+.app-shell .files-panel .table-scroll th { position:sticky; top:0; z-index:1; background:var(--paper-sunk); }
+.app-shell .files-panel .table-scroll tr { scroll-margin-top:55px; }
+.app-shell .files-panel .file-name { max-width:min(31vw,360px); }
+.app-shell .files-panel .file-name strong { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.app-shell .files-panel .file-name > span:last-child { min-width:0; }
+.app-shell .files-panel .file-name small { flex-wrap:wrap; }
+@media(max-width:1050px){
+  .app-shell .settings-grid,.health-columns { grid-template-columns:minmax(0,1fr); }
+  .health-columns { gap:20px; }
+  .health-columns > div + div { border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--rule); padding-top:20px; }
+}
+@media(max-width:760px){
+  .app-shell .files-panel .table-scroll :is(td,th):nth-child(3),.app-shell .files-panel .table-scroll :is(td,th):nth-child(4),.app-shell .files-panel .table-scroll :is(td,th):nth-child(5) { display:none; }
+  .app-shell .files-panel .table-scroll table { min-width:0; width:100%; }
+  .app-shell .files-panel .table-scroll :is(td,th) { padding:11px 7px; }
+  .app-shell .files-panel .file-name { max-width:clamp(110px,39vw,270px); }
+  .app-shell .files-panel .file-name .file-icon { display:none; }
+  .app-shell .same-content { padding-inline:14px; }
+  .app-shell .file-row-tools { gap:2px; }
+}
+@media(max-width:400px){
+  .app-shell .files-panel .table-scroll :is(td,th):nth-child(2) { display:none; }
+  .app-shell .files-panel .file-name { max-width:44vw; }
+}
+
+.app-shell .files-panel .table-scroll th { color:var(--ink-soft); }
+.app-shell .files-panel .file-local-search:focus-within { outline:2px solid var(--plate); outline-offset:2px; }
+.app-shell .files-panel .file-local-search input:focus-visible { outline:none; }
+.app-shell .settings-card > .section-heading { padding-inline:0; padding-top:0; margin-bottom:18px; }
+.app-shell .health-panel > .section-heading { align-items:center; }
+.app-shell .health-columns h3 { font-size:15px; line-height:1.6; }
+.app-shell .health-summary { min-height:44px; }
+.app-shell .health-actions .button { min-height:42px; }
+.app-shell .files-panel .file-actions { flex-wrap:wrap; min-width:0; }
+@media(max-width:760px){
+  .app-shell .file-row-tools .text-button { min-height:42px; }
+  .app-shell .file-row-tools .icon-button { width:38px; height:42px; }
+}

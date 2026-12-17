@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pdb -text
+*.cif -text
+*.fasta -text
+*.fa -text
+*.png binary
+*.webp binary
+*.woff2 binary

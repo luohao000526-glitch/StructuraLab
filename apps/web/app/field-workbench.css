@@ -1,0 +1,187 @@
+/* Desktop instrument panel: one cool accent and a neutral, readable surface. */
+:root {
+  --paper:#f1f3f4; --paper-raised:#fff; --paper-sunk:#edf0f2;
+  --ink:#161f28; --ink-soft:#445362; --ink-faint:#536578;
+  --rule:#d2d9e0; --rule-strong:#a4b0bc;
+  --plate:#075d87; --plate-deep:#064d73; --plate-wash:#e4f0f7;
+  --signal:#8a4b11; --ui-nav-width:208px;
+  --bg:var(--paper); --panel:var(--paper-raised); --panel-soft:var(--paper-sunk);
+  --text:var(--ink); --muted:var(--ink-soft); --border:var(--rule);
+  --accent:var(--plate); --accent-soft:var(--plate-wash); --accent-hover:var(--plate-deep);
+  --font-display:var(--font-ui);
+  --workbench-nav:#222b35; --workbench-nav-ink:#e9edf2; --workbench-nav-muted:#aebccc;
+}
+:root[data-theme="dark"] {
+  --paper:#11161c; --paper-raised:#1b222b; --paper-sunk:#141b24;
+  --ink:#eef1f4; --ink-soft:#bdc7d2; --ink-faint:#a3b0be;
+  --rule:#394552; --rule-strong:#627385;
+  --plate:#91c9eb; --plate-deep:#c0e4fa; --plate-wash:#1b364a;
+  --signal:#f6be82; --workbench-nav:#10151b; --workbench-nav-ink:#eef1f4; --workbench-nav-muted:#b3bfcb;
+}
+:root .app-shell .sidebar {
+  width:var(--ui-nav-width); min-width:0; overflow:hidden; background:var(--workbench-nav);
+  background-image:none; color:var(--workbench-nav-ink); border-color:#455261;
+}
+:root .app-shell .main-shell {margin-left:var(--ui-nav-width)}
+:root .app-shell .brand-row {display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px 0 15px}
+:root .app-shell .brand {min-height:44px; height:auto; padding:0; color:var(--workbench-nav-ink); font:600 17px/1.3 var(--font-ui); letter-spacing:0}
+:root .app-shell .sidebar .nav-close {display:none}
+:root .app-shell .sidebar-project {margin:0 10px 6px;padding:9px 8px 5px;border:0;border-block-start:1px solid #485665;border-radius:0;background:none}
+:root .app-shell .sidebar-project label {display:block;color:var(--workbench-nav-muted);font-size:12px}
+:root .app-shell .sidebar .project-select {margin:1px 0 0;min-width:0}
+:root .app-shell .sidebar .project-select select {
+  border:1px solid #586575;border-radius:3px;min-height:34px;color:var(--workbench-nav-ink);background:#1c252e;padding:3px 25px 3px 7px;text-overflow:ellipsis
+}
+:root .app-shell .sidebar .project-select svg {color:#becbda}
+:root .app-shell .sidebar .new-project {color:var(--workbench-nav-ink);margin:3px 0 0;min-height:31px;font-size:12px}
+:root .app-shell .sidebar nav {padding:1px 9px 6px;overflow:auto;min-height:0}
+:root .app-shell .nav-group {margin:0 0 8px}
+:root .app-shell .nav-label {color:var(--workbench-nav-muted);font-size:12px;padding:6px 7px 3px;letter-spacing:0;text-transform:none}
+:root .app-shell .nav-item {font-size:13px;min-height:34px;margin:0;padding:6px 8px;gap:8px;color:var(--workbench-nav-ink);border-radius:2px}
+:root .app-shell .nav-item.active {color:#f2f8ff;background:#344c61;border-color:transparent}
+:root .app-shell .nav-item.active::before {background:#a2d4ef;top:5px;bottom:5px;border-radius:0}
+:root .app-shell .sidebar-foot {margin:6px 12px 0;padding:9px 0 10px;display:flex;align-items:center;gap:5px;min-height:0;color:var(--workbench-nav-muted);font-size:11px}
+:root .app-shell .sidebar-foot small {margin-left:auto;min-width:0;font-size:11px;overflow-wrap:anywhere}
+:root .app-shell .sidebar :is(button,select,a):focus-visible {outline:2px solid #a2d4ef;outline-offset:1px}
+:root .app-shell .topbar {height:48px;gap:8px;padding-inline:20px}
+:root .app-shell .topbar-actions {gap:6px}
+:root .app-shell :is(.breadcrumb,.breadcrumb-project) {min-width:0}
+:root .app-shell .breadcrumb-project {max-width:30ch}
+:root .app-shell .command-trigger {width:145px;min-height:32px;padding:4px 7px;border-radius:3px;gap:6px}
+:root .app-shell .command-trigger kbd {border:none;border-radius:2px;padding:1px 4px}
+:root .app-shell .theme-toggle {width:34px;height:34px;border-radius:3px}
+:root .app-shell .button {min-height:34px;border-radius:3px;padding:5px 10px;box-shadow:none}
+:root .app-shell .button.primary {color:#fff;background:var(--plate);border-color:var(--plate)}
+:root[data-theme="dark"] .app-shell .button.primary {color:#0d202e}
+:root .app-shell .button.primary:hover {background:var(--plate-deep)}
+:root .app-shell .text-button {min-height:30px;font-size:13px}
+:root .app-shell main {padding:13px 20px 28px}
+:root .app-shell .page-heading {display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px;min-width:0}
+:root .app-shell .page-heading h1 {font-family:var(--font-ui);font-size:22px;line-height:1.3;font-weight:650;letter-spacing:0;margin:0;overflow-wrap:anywhere}
+:root .app-shell .page-heading .heading-actions {min-width:0;margin:0}
+:root .app-shell .panel {border-radius:3px;box-shadow:none}
+:root .app-shell .canvas-first {gap:9px}
+:root .app-shell .viewer-dock {border-top-width:1px;padding-block:7px}
+:root .app-shell .canvas-first .molstar-canvas-wrap {background:#ecf0f3}
+:root .app-shell .canvas-first .viewer-toolbar {padding-block:6px}
+:root .app-shell .file-intake {border-block:1px solid var(--rule);padding:7px 0;margin-bottom:8px;min-width:0}
+:root .app-shell .file-intake.dragging {outline:2px solid var(--plate);background:var(--plate-wash)}
+.file-intake-actions {display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+.app-shell .file-intake-actions label {display:flex;gap:5px;align-items:center;max-width:100%;min-width:0;color:var(--ink-soft);font-size:13px}
+.app-shell .file-intake-actions select {min-width:0;max-width:100%;height:34px;padding:3px 5px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:3px}
+.file-intake p {margin:5px 0 0;color:var(--ink-soft);font-size:12px;line-height:1.45}
+.app-shell .file-upload-feedback {display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;color:var(--ink);background:var(--paper-raised);border-inline-start:2px solid var(--rule-strong);padding:1px 8px;margin-bottom:8px;font-size:12px;line-height:1.5;min-height:30px}
+.app-shell .file-upload-feedback[data-failed="true"] {border-color:var(--signal);color:var(--ink)}
+.app-shell .file-upload-feedback[data-failed="true"] [role="status"] {font-weight:650}
+.app-shell .file-upload-feedback > ul {width:100%;margin:3px 0 5px;padding-inline-start:16px;overflow-wrap:anywhere}
+.file-upload-feedback details:not([open]) {display:flex}
+.file-upload-feedback details[open] {flex:1 1 100%}
+.file-upload-feedback summary {cursor:pointer;color:var(--plate-deep);padding-block:5px}
+.file-upload-feedback details > ul {padding-inline-start:15px;margin:0 0 4px;overflow-wrap:anywhere}
+:root .app-shell .files-workspace {min-width:0;gap:10px;margin:0}
+:root .app-shell .files-workspace.has-detail {grid-template-columns:minmax(0,1fr) minmax(220px,255px)}
+:root .app-shell .files-panel {border-top-width:1px;min-width:0}
+:root .app-shell .files-panel .file-actions {display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;padding:5px 8px;margin:0}
+:root .app-shell .files-panel .file-actions select {height:32px;max-width:100%;min-width:0;font-size:12px;background:var(--paper-raised)}
+.inline-file-filters {display:flex;align-items:center;gap:4px 7px;flex-wrap:wrap;min-width:0}
+.inline-file-filters .file-local-search {display:flex;min-width:0;max-width:100%;gap:4px;width:clamp(155px,17vw,245px);height:32px;background:var(--paper-raised);padding:0 5px;border-radius:3px;margin:0}
+.inline-file-filters .file-local-search input {width:100%;min-width:0;font-size:12px;color:var(--ink);padding-block:0}
+.inline-file-filters .file-local-search input::placeholder {color:var(--ink-soft)}
+:root .app-shell .files-panel .file-local-search .icon-button {height:27px;width:24px;flex:none}
+:root .app-shell .files-panel .format-filters {display:flex;align-items:center;gap:1px;min-width:0;flex-wrap:wrap;margin:0;padding:0}
+:root .app-shell .files-panel .format-filters button {min-height:30px;padding:3px 6px;font-size:12px;color:var(--ink-soft);border-radius:2px}
+:root .app-shell .files-panel :is(.format-filters button,.same-filter)[aria-pressed="true"] {background:var(--plate-wash);color:var(--plate-deep);box-shadow:inset 0 -2px var(--plate)}
+:root .app-shell .files-panel .same-filter {font-size:12px;padding-inline:3px}
+.files-table-end {display:flex;align-items:center;gap:3px;margin-left:auto;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+:root .app-shell .files-table-end .icon-button {width:29px;height:31px}
+:root .app-shell .files-panel .table-scroll :is(td,th) {padding-block:6px;font-size:12px}
+:root .app-shell .files-panel .file-name {max-width:min(31vw,380px);padding:0;text-align:left;min-height:33px;gap:0}
+:root .app-shell .files-panel .file-name small {color:var(--ink-soft);font-size:11px}
+:root .app-shell .files-panel .format-tag {border:0;border-radius:0;background:none;color:var(--ink-soft);padding:0}
+:root .app-shell .files-panel .file-copies {font-weight:500;font-size:11px}
+:root .app-shell .files-panel .file-row-tools .icon-button {height:32px;width:30px}
+.file-empty {margin:0;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;border-block-start:1px solid var(--rule);padding:13px 10px;color:var(--ink-soft);min-width:0;font-size:13px}
+.file-empty strong {color:var(--ink)}
+.overview-strip {display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;color:var(--ink-soft);margin-bottom:10px;padding:4px 2px 7px;border-block-end:1px solid var(--rule);font-size:13px}
+.overview-strip b {color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.inline-unavailable {margin:0;padding:10px 0;color:var(--ink-soft)}
+:root .app-shell .structure-about .structure-inspector,.app-shell .distance-value {font-family:var(--font-ui)}
+:root .app-shell .distance-result-heading {margin-block:6px}
+:root .app-shell .distance-result-heading p {margin-block:3px}
+:root .app-shell .distance-value {color:var(--ink)}
+:root .app-shell :is(.file-intake,.files-panel,.viewer-dock,.figure-archive) :is(button,select,a,input):focus-visible {outline:2px solid var(--plate);outline-offset:2px}
+@media(max-width:1050px) {
+  :root .app-shell .files-workspace.has-detail {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:800px) {
+  :root .app-shell .main-shell {margin-left:0}
+  :root .app-shell .sidebar {width:240px}
+  :root .app-shell .sidebar .nav-close {display:inline-flex;color:var(--workbench-nav-ink);width:38px;height:38px}
+  :root .app-shell .nav-item {min-height:40px}
+  :root .app-shell .topbar {height:48px;padding-inline:8px}
+  :root .app-shell .topbar .breadcrumb {gap:4px}
+  :root .app-shell .breadcrumb-project {max-width:31vw;display:block}
+  :root .app-shell .topbar .command-trigger {width:40px;min-height:37px;justify-content:center}
+  :root .app-shell .topbar .command-trigger span,:root .app-shell .topbar .command-trigger kbd {display:none}
+  :root .app-shell main {padding:10px 10px 24px}
+  :root .app-shell .page-heading h1 {font-size:20px}
+  :root .app-shell .page-heading .heading-actions .button {min-height:38px}
+  :root .app-shell .file-intake-actions .button,:root .app-shell .file-intake-actions select {min-height:39px}
+  :root .app-shell .files-panel .file-local-search {width:min(100%,210px)}
+  :root .app-shell .files-panel .file-row-tools .icon-button {height:40px;width:34px}
+  :root .app-shell .files-panel .file-row-tools .text-button {min-height:40px}
+  :root .app-shell .files-panel .file-name {max-width:42vw}
+}
+
+
+:root .app-shell .figure-ledger {display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.7fr);align-items:start;gap:12px;min-width:0}
+.figure-index-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;border-bottom:1px solid var(--rule);min-width:0}
+.figure-index-heading h2 {font:650 15px/1.35 var(--font-ui);margin:0;overflow-wrap:anywhere}
+.figure-index-heading p {font-size:12px;margin:3px 0 0;color:var(--ink-soft);overflow-wrap:anywhere}
+.figure-index-heading > .icon-button {width:32px;height:32px}
+.figure-index-list {padding:0;margin:0;list-style:none;max-height:540px;overflow:auto;min-width:0}
+.figure-index-list li {min-width:0}
+.figure-index-list button {display:grid;gap:2px;width:100%;min-width:0;text-align:left;border:0;border-block-end:1px solid var(--rule);background:var(--paper-raised);padding:7px 9px 7px 13px;color:var(--ink);min-height:40px;border-inline-start:3px solid transparent}
+.figure-index-list button strong {min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:650}
+.figure-index-list button :is(span,small) {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft);font-size:12px}
+.figure-index-list button[aria-pressed="true"] {background:var(--plate-wash);border-inline-start-color:var(--plate)}
+.figure-index-list button:focus-visible {outline:2px solid var(--plate);outline-offset:-2px}
+.figure-ledger-note {color:var(--ink-soft);padding:10px 12px;font-size:13px;display:block;min-width:0}
+.figure-sheet,.figure-index {min-width:0;max-width:100%}
+.figure-sheet-preview {display:flex;justify-content:center;background:var(--paper-sunk);max-width:100%;overflow:hidden;padding:10px 8px}
+.figure-sheet-preview img {width:auto;min-width:0;max-width:100%;max-height:min(59vh,680px);height:auto;object-fit:contain}
+.figure-archive {padding:8px 10px;border-block:1px solid var(--rule);min-width:0;font-size:13px;color:var(--ink-soft)}
+.figure-archive p {margin:4px 0 1px}
+.figure-provenance {margin:0;padding:6px 10px;border-bottom:1px solid var(--rule);font-size:13px;min-width:0}
+.figure-provenance:last-child {border-bottom:0}
+.figure-provenance summary {cursor:pointer;color:var(--ink);font-weight:550;min-height:32px;padding:4px 0}
+.figure-provenance dl {display:grid;gap:5px;margin:3px 0}
+.figure-provenance dl div {display:grid;gap:3px;grid-template-columns:minmax(102px, .8fr) minmax(0,2fr)}
+.figure-provenance dt {color:var(--ink-soft)}
+.figure-provenance dd {margin:0;overflow-wrap:anywhere}
+.figure-provenance ul {margin:3px 0 8px;padding-left:20px}
+.figure-provenance a {color:var(--plate-deep);text-underline-offset:2px}
+@media(max-width:800px) {
+  :root .app-shell .figure-ledger {grid-template-columns:minmax(0,1fr)}
+  .figure-index-list {max-height:210px}
+  .figure-no-selection {padding-block:2px}
+}
+
+/* In narrow heading rows, do not inherit the old full-width action strip. */
+@media(max-width:800px) {
+  :root .app-shell .page-heading .heading-actions {width:auto;max-width:100%;flex:0 0 auto;flex-direction:row}
+  :root .app-shell .page-heading .heading-actions .button {width:auto;max-width:100%;white-space:nowrap}
+}
+.file-inspector-col {min-width:0;align-self:start;display:grid;gap:8px}
+:root .app-shell .file-inspector-col .section-heading {padding:5px 8px;margin:0;gap:5px;align-items:center}
+:root .app-shell .file-inspector-col .section-heading h2 {font-size:14px;font-family:var(--font-ui);margin:0}
+:root .app-shell .file-inspector-col .section-heading .icon-button {width:31px;height:31px}
+:root .app-shell .file-inspector-col .section-heading p {font-size:11px;color:var(--ink-soft);overflow-wrap:anywhere}
+:root .app-shell .file-inspector-col .detail-panel {padding:0 8px;min-width:0}
+:root .app-shell .file-inspector-col .detail-file {padding:6px 0;display:flex;gap:4px 6px;flex-wrap:wrap;align-items:baseline;min-width:0}
+:root .app-shell .file-inspector-col .detail-file h3 {width:100%;margin:0;font-family:var(--font-ui);font-size:14px;overflow-wrap:anywhere}
+:root .app-shell .file-inspector-col .metadata {padding:0;margin-top:3px;font-size:12px}
+:root .app-shell .file-inspector-col .metadata > div {padding-block:3px}
+:root .app-shell .file-inspector-col .hash-section {padding:6px 7px}
+:root .app-shell .file-inspector-col .validation-panel {padding:5px 0}
+:root .app-shell .file-inspector-col .preview-panel pre {max-height:14rem;white-space:pre-wrap;overflow:auto}

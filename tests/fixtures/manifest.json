@@ -1,0 +1,105 @@
+{
+  "fixture_kind": "Real publicly deposited structures; no coordinate modifications",
+  "client_date": "2026-11-13",
+  "files": [
+    {
+      "filename": "1CRN.pdb",
+      "entry_id": "1CRN",
+      "source_url": "https://files.rcsb.org/download/1CRN.pdb",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/1CRN",
+      "retrieved_client_date": "2026-11-13",
+      "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+      "size_bytes": 49491,
+      "purpose": "Public coordinate-format and parser validation; not a new experimental result",
+      "primary_citation_from_source": {
+        "title": "Water structure of a hydrophobic protein at atomic resolution: Pentagon rings of water molecules in crystals of crambin.",
+        "journal_abbrev": "Proc.Natl.Acad.Sci.Usa",
+        "journal_volume": "81",
+        "page_first": "6014",
+        "page_last": "6018",
+        "year": "1984",
+        "pdbx_database_id_PubMed": "16593516",
+        "pdbx_database_id_DOI": "10.1073/pnas.81.19.6014"
+      },
+      "citation_metadata_source": "1CRN.cif"
+    },
+    {
+      "filename": "1CRN.cif",
+      "entry_id": "1CRN",
+      "source_url": "https://files.rcsb.org/download/1CRN.cif",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/1CRN",
+      "retrieved_client_date": "2026-11-13",
+      "sha256": "23787562c427d7c1abe5420e86d5f1d0a6c7007dec1e8ce85645a6d69c32e8ba",
+      "size_bytes": 69506,
+      "purpose": "Public coordinate-format and parser validation; not a new experimental result",
+      "primary_citation_from_source": {
+        "title": "Water structure of a hydrophobic protein at atomic resolution: Pentagon rings of water molecules in crystals of crambin.",
+        "journal_abbrev": "Proc.Natl.Acad.Sci.Usa",
+        "journal_volume": "81",
+        "page_first": "6014",
+        "page_last": "6018",
+        "year": "1984",
+        "pdbx_database_id_PubMed": "16593516",
+        "pdbx_database_id_DOI": "10.1073/pnas.81.19.6014"
+      }
+    },
+    {
+      "filename": "1STP.cif",
+      "entry_id": "1STP",
+      "source_url": "https://files.rcsb.org/download/1STP.cif",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/1STP",
+      "retrieved_client_date": "2026-11-13",
+      "sha256": "36be77b9722ebb9f603b27bf16cbc30057f87ab9923a2d2adab0eadbdb30c30f",
+      "size_bytes": 148195,
+      "purpose": "Public coordinate-format and parser validation; not a new experimental result",
+      "primary_citation_from_source": {
+        "title": "Structural origins of high-affinity biotin binding to streptavidin.",
+        "journal_abbrev": "Science",
+        "journal_volume": "243",
+        "page_first": "85",
+        "page_last": "88",
+        "year": "1989",
+        "pdbx_database_id_PubMed": "2911722"
+      }
+    },
+    {
+      "filename": "1CA2.cif",
+      "entry_id": "1CA2",
+      "source_url": "https://files.rcsb.org/download/1CA2.cif",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/1CA2",
+      "retrieved_client_date": "2026-11-13",
+      "sha256": "8e6392a25c03fe10addfd11baabc0c4190129ab2f005e62d05fe768b2f8f3280",
+      "size_bytes": 279033,
+      "purpose": "Public coordinate-format and parser validation; not a new experimental result",
+      "primary_citation_from_source": {
+        "title": "Refined structure of human carbonic anhydrase II at 2.0 A resolution.",
+        "journal_abbrev": "Proteins",
+        "journal_volume": "4",
+        "page_first": "274",
+        "page_last": "282",
+        "year": "1988",
+        "pdbx_database_id_PubMed": "3151019",
+        "pdbx_database_id_DOI": "10.1002/prot.340040406"
+      }
+    },
+    {
+      "filename": "1D3Z.cif",
+      "entry_id": "1D3Z",
+      "source_url": "https://files.rcsb.org/download/1D3Z.cif",
+      "rcsb_entry_url": "https://www.rcsb.org/structure/1D3Z",
+      "retrieved_client_date": "2026-11-13",
+      "sha256": "7242859f3508ff1711e5b38a78b14c960f137c096f36302406223c93b909c407",
+      "size_bytes": 1116383,
+      "purpose": "Public coordinate-format and parser validation; not a new experimental result",
+      "primary_citation_from_source": {
+        "title": "Validation of Protein Structure from Anisotropic Carbonyl Chemical Shifts in a Dilute Liquid Crystalline Phase",
+        "journal_abbrev": "J.Am.Chem.Soc.",
+        "journal_volume": "120",
+        "page_first": "6836",
+        "page_last": "6837",
+        "year": "1998",
+        "pdbx_database_id_DOI": "10.1021/ja9812610"
+      }
+    }
+  ]
+}

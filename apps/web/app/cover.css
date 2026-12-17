@@ -1,0 +1,169 @@
+/* Cover: a printed journal frontispiece. Serif display, one copper accent,
+   a real C-alpha projection as the plate. No glow, no gradient, no glass. */
+
+.cover {
+  position: fixed; inset: 0; z-index: 400;
+  width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: none; margin: 0;
+  place-items: safe center;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+}
+.cover[open] { display:grid; }
+body:has(.cover[open]) { overflow:hidden; }
+.cover-figure button { color:var(--plate); background:transparent; border:0; font:inherit; cursor:pointer; padding:6px; }
+.cover-figure button:hover { text-decoration:underline; }
+.cover-figure figcaption { align-items:center; flex-wrap:wrap; }
+.cover-foot .text-button { margin-right:auto; }
+@media(max-width:540px){
+  .cover-sheet .cover-body { gap:12px; }
+  .cover-sheet .cover-plate { max-height:30svh; }
+  .cover-sheet .cover-foot { gap:10px; }
+  .cover-foot .text-button { align-self:center; margin:0; }
+  .cover-sheet .cover-figure figcaption { gap:4px; }
+}
+/* The sheet is the page. Its width is the measure of the masthead. */
+.cover-sheet {
+  width: min(1180px, 100%);
+  min-height: min(760px, 100%);
+  padding: clamp(20px, 3.2vw, 48px) clamp(20px, 4vw, 64px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.cover-masthead {
+  display: flex; align-items: center; gap: 16px;
+  font: 400 11px/1.4 var(--font-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.cover-rule { flex: 1; height: 1px; background: var(--rule); }
+
+.cover-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  min-height: 0;
+}
+
+.cover-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.cover-kicker {
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--plate);
+  margin: 0 0 clamp(14px, 2vw, 24px);
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 6.2vw, 78px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cover-lede {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  max-width: 30em;
+}
+
+/* Facts are set as a small table, the way a paper states its specimen. */
+.cover-facts {
+  display: flex; gap: clamp(20px, 3vw, 44px);
+  margin: clamp(24px, 3.2vw, 44px) 0 0;
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--rule);
+}
+.cover-facts > div { display: flex; flex-direction: column; gap: 6px; }
+.cover-facts dt {
+  font: 400 10px/1.4 var(--font-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.cover-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400; line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+/* The plate: an engraving, not a screen. */
+.cover-figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.cover-plate {
+  display: block; width: 100%; height: auto;
+  max-height: min(56vh, 520px);
+  cursor: grab; touch-action: none;
+  border: 1px solid var(--rule);
+  background-color: var(--paper-raised);
+}
+.cover-plate:active { cursor: grabbing; }
+.cover-grid path, .cover-grid circle { fill: none; stroke: var(--rule-strong); stroke-width: 0.6; }
+.cover-backbone {
+  fill: none; stroke: var(--ink); stroke-width: 2.1;
+  stroke-linejoin: round; stroke-linecap: round; opacity: 0.78;
+}
+.cover-residue { fill: var(--ink); }
+.cover-nterm { fill: var(--paper-raised); stroke: var(--plate); stroke-width: 2.2; }
+.cover-cterm { fill: var(--plate); }
+.cover-figure figcaption {
+  display: flex; justify-content: space-between; gap: 16px;
+  font: 400 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.cover-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  padding-top: clamp(14px, 2vw, 20px);
+  border-top: 1px solid var(--ink);
+}
+.cover-enter {
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 46px; padding: 0 22px;
+  background: var(--ink); color: var(--paper);
+  border: 1px solid var(--ink); border-radius: 2px;
+  font: 600 14px/1 var(--font-ui); letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-editorial), color 180ms var(--ease-editorial);
+}
+.cover-enter:hover { background: var(--plate); border-color: var(--plate); }
+.cover-enter:focus-visible { outline: 2px solid var(--plate); outline-offset: 3px; }
+.cover-enter-hint {
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  padding: 4px 6px;
+  border: 1px solid currentColor; border-radius: 2px;
+  opacity: 0.7;
+}
+.cover-note { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-faint); }
+
+@media (max-width: 900px) {
+  .cover-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cover-sheet { min-height: 0; align-content: start; }
+  .cover-plate { max-height: 42vh; }
+  .cover-title { font-size: clamp(42px, 12vw, 76px); }
+}
+@media (max-width: 540px) {
+  .cover-masthead { font-size: 10px; gap: 10px; }
+  .cover-facts { gap: 18px; flex-wrap: wrap; }
+  .cover-foot { flex-direction: column; align-items: stretch; }
+  .cover-enter { justify-content: center; min-height: 48px; }
+  .cover-note { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: opacity 200ms linear; }
+  .cover-leaving { transform: none; }
+}
+:root[data-motion="quiet"] .cover { transition: none; }

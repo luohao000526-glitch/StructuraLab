@@ -1,0 +1,8 @@
+{
+  "description": "Artificial software fixtures, not experimental evidence",
+  "files": {
+    "blank-duplicate-serial.pdb": "68c453da5c312468677dcc566096b67d6a0fec0ba6f91edfe9326225c568cd2b",
+    "equal-occupancy.cif": "38b0e83241a19fe35fe9dbf8cdb8931c0d544bf230057230f95fddd9f2192a12",
+    "selection-complex.cif": "9f6b6188a055a222e631c72379d39ddd10c50602d31be0f8fce4597719929ff6"
+  }
+}

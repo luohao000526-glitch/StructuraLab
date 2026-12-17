@@ -1,0 +1,127 @@
+data_SYNTHETIC_PREPARATION_TEST
+_entry.id SYNTHETIC_PREPARATION_TEST
+
+_struct.title 'Artificial filtering and identity fixture, not an experimental structure'
+
+loop_
+_entity.id
+_entity.type
+1 polymer
+2 non-polymer
+3 non-polymer
+4 water
+
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+1 polypeptide(L) A,
+
+loop_
+_entity_poly_seq.entity_id
+_entity_poly_seq.num
+_entity_poly_seq.mon_id
+_entity_poly_seq.hetero
+1 1 GLY n
+1 2 ALA n
+1 3 GLY n
+
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+X 1
+Y 1
+Q 1
+L 2
+M 3
+W 4
+
+loop_
+_chem_comp.id
+_chem_comp.type
+_chem_comp.name
+GLY 'L-peptide linking' 'Synthetic GLY'
+ALA 'L-peptide linking' 'Synthetic ALA'
+LIG non-polymer 'Synthetic LIG'
+ZN non-polymer 'Synthetic ZN'
+HOH non-polymer 'Synthetic HOH'
+
+loop_
+_atom_type.symbol
+C
+N
+O
+Zn
+
+loop_
+_struct_conn.id
+_struct_conn.conn_type_id
+_struct_conn.ptnr1_label_asym_id
+_struct_conn.ptnr1_label_seq_id
+_struct_conn.ptnr1_label_atom_id
+_struct_conn.ptnr2_label_asym_id
+_struct_conn.ptnr2_label_seq_id
+_struct_conn.ptnr2_label_atom_id
+test_connection metalc X 1 CA M . ZN
+
+_pdbx_struct_assembly.id 1
+
+_pdbx_struct_assembly_gen.assembly_id 1
+_pdbx_struct_assembly_gen.oper_expression 1
+_pdbx_struct_assembly_gen.asym_id_list X,Y,L,M,W,Q
+
+_test_annotation.note 'Must be listed as omitted; unvalidated custom source category'
+
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.auth_seq_id
+_atom_site.auth_comp_id
+_atom_site.auth_asym_id
+_atom_site.auth_atom_id
+_atom_site.pdbx_PDB_model_num
+_atom_site.pdbx_formal_charge
+_atom_site.test_literal
+ATOM 1 N N . GLY X 1 1 A 1.234567890123 0.000000 0.123456789012 1.00 20.123456 101 GLY A N 7 ? 'literal 1'
+ATOM 2 C CA A GLY X 1 1 A 1.300000 1.100000 0.123456789012 0.65 20.123456 101 GLY A CA 7 ? 'literal 2'
+ATOM 3 C C A GLY X 1 1 A 2.600000 2.200000 0.123456789012 0.65 20.123456 101 GLY A C 7 ? 'literal 3'
+ATOM 4 C CA B GLY X 1 1 A 3.900000 0.000000 0.123456789012 0.35 20.123456 101 GLY A CA 7 ? 'literal 4'
+ATOM 5 C C B GLY X 1 1 A 5.200000 1.100000 0.123456789012 0.35 20.123456 101 GLY A C 7 ? 'literal 5'
+ATOM 6 N N . ALA Y 1 2 ? 6.500000 2.200000 0.123456789012 1.00 20.123456 9 ALA A N 7 ? 'literal 6'
+ATOM 7 C CA . ALA Y 1 2 ? 7.800000 0.000000 0.123456789012 1.00 20.123456 9 ALA A CA 7 ? 'literal 7'
+ATOM 8 C C . ALA Y 1 2 ? 9.100000 1.100000 0.123456789012 1.00 20.123456 9 ALA A C 7 ? 'literal 8'
+HETATM 9 C C1 . LIG L 2 . ? 10.400000 2.200000 0.123456789012 1.00 20.123456 401 LIG B C1 7 ? 'literal 9'
+HETATM 10 O O1 . LIG L 2 . ? 11.700000 0.000000 0.123456789012 1.00 20.123456 401 LIG B O1 7 ? 'literal 10'
+HETATM 11 Zn ZN . ZN M 3 . ? 13.000000 1.100000 0.123456789012 1.00 20.123456 500 ZN B ZN 7 2 'literal 11'
+HETATM 12 O O . HOH W 4 . ? 14.300000 2.200000 0.123456789012 1.00 20.123456 601 HOH '' O 7 ? 'literal 12'
+ATOM 13 N N . GLY Q 1 3 ? 15.600000 0.000000 0.123456789012 1.00 20.123456 -2 GLY '' N 7 ? 'literal 13'
+ATOM 14 C CA . GLY Q 1 3 ? 16.900000 1.100000 0.123456789012 1.00 20.123456 -2 GLY '' CA 7 ? 'literal 14'
+ATOM 15 C C . GLY Q 1 3 ? 18.200000 2.200000 0.123456789012 1.00 20.123456 -2 GLY '' C 7 ? 'literal 15'
+ATOM 16 N N . GLY X 1 1 A 1.234567890123 0.000000 9.123456789012 1.00 20.123456 101 GLY A N 19 ? 'literal 16'
+ATOM 17 C CA A GLY X 1 1 A 1.300000 1.100000 9.123456789012 0.65 20.123456 101 GLY A CA 19 ? 'literal 17'
+ATOM 18 C C A GLY X 1 1 A 2.600000 2.200000 9.123456789012 0.65 20.123456 101 GLY A C 19 ? 'literal 18'
+ATOM 19 C CA B GLY X 1 1 A 3.900000 0.000000 9.123456789012 0.35 20.123456 101 GLY A CA 19 ? 'literal 19'
+ATOM 20 C C B GLY X 1 1 A 5.200000 1.100000 9.123456789012 0.35 20.123456 101 GLY A C 19 ? 'literal 20'
+ATOM 21 N N . ALA Y 1 2 ? 6.500000 2.200000 9.123456789012 1.00 20.123456 9 ALA A N 19 ? 'literal 21'
+ATOM 22 C CA . ALA Y 1 2 ? 7.800000 0.000000 9.123456789012 1.00 20.123456 9 ALA A CA 19 ? 'literal 22'
+ATOM 23 C C . ALA Y 1 2 ? 9.100000 1.100000 9.123456789012 1.00 20.123456 9 ALA A C 19 ? 'literal 23'
+HETATM 24 C C1 . LIG L 2 . ? 10.400000 2.200000 9.123456789012 1.00 20.123456 401 LIG B C1 19 ? 'literal 24'
+HETATM 25 O O1 . LIG L 2 . ? 11.700000 0.000000 9.123456789012 1.00 20.123456 401 LIG B O1 19 ? 'literal 25'
+HETATM 26 Zn ZN . ZN M 3 . ? 13.000000 1.100000 9.123456789012 1.00 20.123456 500 ZN B ZN 19 2 'literal 26'
+HETATM 27 O O . HOH W 4 . ? 14.300000 2.200000 9.123456789012 1.00 20.123456 601 HOH '' O 19 ? 'literal 27'
+ATOM 28 N N . GLY Q 1 3 ? 15.600000 0.000000 9.123456789012 1.00 20.123456 -2 GLY '' N 19 ? 'literal 28'
+ATOM 29 C CA . GLY Q 1 3 ? 16.900000 1.100000 9.123456789012 1.00 20.123456 -2 GLY '' CA 19 ? 'literal 29'
+ATOM 30 C C . GLY Q 1 3 ? 18.200000 2.200000 9.123456789012 1.00 20.123456 -2 GLY '' C 19 ? 'literal 30'

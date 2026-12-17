@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+test("a newcomer can find the upload picker, correct an invalid file and open the exact saved structure", async ({ page, request }) => {
+  const created = await request.post("/api/projects", { data: { name: "首次上传体验" } });
+  expect(created.status()).toBe(201);
+  const project = await created.json();
+  const other = await request.post("/api/projects", { data: { name: "单独的空项目" } });
+  expect(other.status()).toBe(201);
+  const otherId = (await other.json()).id;
+  await page.goto("/#dashboard");
+  await page.getByLabel("当前项目", { exact: true }).selectOption(project.id);
+  const entry = page.getByRole("button", { name: "上传自己的结构", exact: true });
+  const chooser = page.waitForEvent("filechooser");
+  await entry.click();
+  await (await chooser).setFiles([]);
+  await expect(page).toHaveURL(/#dashboard$/);
+  await page.goto("/#upload");
+  const picker = page.getByRole("button", { name: "选择本地文件", exact: true });
+  await expect(picker).toBeFocused();
+  const choose = async (name: string, buffer: Buffer) => {
+    const pending = page.waitForEvent("filechooser");
+    await picker.click();
+    await (await pending).setFiles({ name, mimeType: "text/plain", buffer });
+  };
+  await choose("invalid.pdb", Buffer.from("invalid coordinates"));
+  const receipt = page.getByRole("region", { name: "本次上传" });
+  await expect(receipt.locator(".upload-result.error")).toContainText("invalid.pdb");
+  await expect(receipt.getByRole("button", { name: "浏览已上传结构" })).toHaveCount(0);
+  const bytes = await readFile(path.resolve("../../tests/fixtures/1CRN.cif"));
+  await choose("我的晶体.cif", bytes);
+  await expect(receipt).toContainText("已校验并保存");
+  await expect(receipt).toContainText("我的晶体.cif");
+  const saved = await (await request.get(`/api/files?project_id=${project.id}`)).json();
+  expect(saved).toHaveLength(1);
+  await receipt.getByRole("button", { name: "浏览已上传结构" }).click();
+  await expect(page.getByLabel("结构文件", { exact: true })).toHaveValue(saved[0].id);
+  await expect(page.getByTestId("molstar-ready")).toHaveAttribute("data-ready", "true", { timeout: 60_000 });
+  await expect(entry).toBeEnabled();
+  await page.getByLabel("当前项目", { exact: true }).selectOption(otherId);
+  await page.goto("/#upload");
+  await expect(picker).toBeFocused();
+  await expect(receipt).toHaveCount(0);
+});

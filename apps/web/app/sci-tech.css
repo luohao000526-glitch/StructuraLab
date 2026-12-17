@@ -1,0 +1,251 @@
+/* Editorial science. One accent, tinted paper neutrals, serif display, no glow.
+   Decoration is limited to rules and figures that carry meaning.
+   No DOM text, test id, accessible name, canvas geometry or measured type size
+   is changed here. Animations yield to the existing quiet / reduced-motion rules. */
+
+:root {
+  /* Tinted neutrals: a trace of the ink hue, never a dead gray. */
+  --paper: #f8f6f2;
+  --paper-raised: #fdfcf9;
+  --paper-sunk: #f2efe9;
+  --ink: #192028;
+  --ink-soft: #474e56;
+  --ink-faint: #6e757d;
+  --rule: #dad7d0;
+  --rule-strong: #b5b1a7;
+  /* A single accent: oxidised copper, the colour of a printed plate mark. */
+  --plate: #006a75;
+  --plate-deep: #004e58;
+  --plate-wash: #dbf0f2;
+  --signal: #b0660c;
+
+  --font-display: "Cambria", "Constantia", Georgia, "Songti SC", "SimSun", serif;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  --paper: #0b1015;
+  --paper-raised: #13191f;
+  --paper-sunk: #060a0e;
+  --ink: #ebe7e0;
+  --ink-soft: #acb2b9;
+  --ink-faint: #80878e;
+  --rule: #282f36;
+  --rule-strong: #404952;
+  --plate: #64bbc4;
+  --plate-deep: #8dd2da;
+  --plate-wash: #0e2628;
+  --signal: #e3a165;
+}
+
+/* ── Surfaces: paper, not glass ───────────────────────────────────────────── */
+:root .app-shell .main-shell { background-color: transparent; }
+:root .app-shell .sidebar {
+  background-color: #141b24;
+  background-image: none;
+  border-right: 1px solid #262f38;
+  box-shadow: none;
+  color: #c5cbd2;
+}
+:root[data-theme="dark"] .app-shell .sidebar { background-color: #05080c; }
+:root .app-shell .sidebar::after { content: none; }
+:root .app-shell .topbar {
+  background: var(--paper);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: none;
+}
+:root .app-shell .command-trigger {
+  background: transparent;
+  border-color: var(--rule-strong);
+}
+:root .app-shell .command-trigger:hover { border-color: var(--ink); box-shadow: none; }
+
+/* ── Panels: a sheet of paper with one hairline. No crown, no corner brackets. ─ */
+:root .app-shell .panel {
+  position: relative;
+  overflow: clip;
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+:root .app-shell .panel::before, :root .app-shell .panel::after { content: none; }
+:root .app-shell .section-heading { border-bottom: 1px solid var(--border); }
+:root .app-shell .section-heading h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+
+/* ── Buttons: ink and plate, flat ─────────────────────────────────────────── */
+:root .app-shell .button {
+  border-radius: 2px;
+  box-shadow: none;
+  border-color: var(--rule-strong);
+}
+:root .app-shell .button.primary {
+  background-color: var(--plate);
+  background-image: none;
+  border-color: var(--plate);
+  color: #faf8f5;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .app-shell .button.primary { color: #090e12; }
+:root .app-shell .button.primary:hover { background-color: var(--plate-deep); border-color: var(--plate-deep); filter: none; }
+:root .app-shell .button.primary::after { content: none; }
+
+/* ── Stat strip: figures set in the display serif, separated by hairlines ─── */
+:root .app-shell .stat-grid { border-radius: 3px; box-shadow: none; background-image: none; }
+:root .app-shell .stat-card { background-color: var(--panel); overflow: visible; }
+:root .app-shell .stat-card::before, :root .app-shell .stat-card::after { content: none; }
+:root .app-shell .stat-number {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background-image: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor; color: var(--text);
+}
+:root .app-shell .stat-number small { -webkit-text-fill-color: var(--muted); color: var(--muted); }
+:root .app-shell .stat-icon { filter: none; color: var(--ink-faint); }
+
+/* ── Atlas opening: a printed plate, not a glowing screen ─────────────────── */
+:root .atlas-opening { border-radius: 3px; box-shadow: none; border-color: var(--border); }
+:root .atlas-title-en {
+  font-family: var(--font-display);
+  background-image: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor; color: var(--text);
+  letter-spacing: -0.02em;
+}
+:root .atlas-plate {
+  background-color: #151e27;
+  background-image:
+    linear-gradient(#8cadd510 1px, transparent 1px),
+    linear-gradient(90deg, #8cadd510 1px, transparent 1px);
+  background-size: 19px 19px;
+  box-shadow: none;
+}
+:root .plate-trace { filter: none; }
+:root .plate-nodes circle { filter: none; }
+:root .plate-modes { border-color: #5f7693; background: transparent; border-radius: 2px; }
+:root .plate-modes button { border-radius: 1px; }
+:root .plate-modes button[aria-pressed="true"] { background: #dbe5f5; color: #14243c; box-shadow: none; }
+:root .plate-inspector output { text-shadow: none; }
+:root .plate-inspector button { border-radius: 2px; }
+
+/* ── Research flow: numbered paragraphs, no gradient wash ────────────────── */
+:root .app-shell .research-flow { border-radius: 3px; box-shadow: none; }
+:root .app-shell .research-step::before { content: none; }
+:root .app-shell .research-step-top small {
+  background: transparent; padding: 0; border-radius: 0;
+  color: var(--ink-faint); font-weight: 400;
+}
+
+/* ── Tables: a ledger. Rules do the work. ────────────────────────────────── */
+:root .app-shell .file-list th {
+  background: transparent;
+  border-bottom: 1px solid var(--rule-strong);
+  font-weight: 600;
+}
+:root .app-shell .file-list td { border-bottom: 1px solid var(--rule); }
+:root .app-shell .file-list tbody tr:hover td:first-child,
+:root .app-shell .file-list tr[data-selected="true"] td:first-child { box-shadow: none; }
+:root .app-shell .file-list tr[data-selected="true"] { background: var(--plate-wash); }
+:root .app-shell .file-icon { box-shadow: none; border-radius: 2px; }
+
+/* ── Molecular canvas: the figure. A plain frame, no HUD. ────────────────── */
+:root .molstar-canvas-wrap { box-shadow: none; }
+:root .molstar-canvas-wrap::before { content: none; }
+:root .viewer-toolbar { background: var(--panel); border-bottom-color: var(--border); }
+:root .viewer-status { background: var(--panel-soft); }
+
+/* ── Metric strips ────────────────────────────────────────────────────────── */
+:root .app-shell :is(.science-stats, .msa-metrics, .alignment-metrics, .preparation-metrics) {
+  border-radius: 3px; box-shadow: none; background-image: none;
+}
+:root .app-shell .science-stats > div::before { content: none; }
+:root .app-shell :is(.science-stats, .msa-metrics, .alignment-metrics, .preparation-metrics) strong {
+  font-family: var(--font-display); font-weight: 400;
+}
+
+/* ── Method atlas and overlays: flat sheets ───────────────────────────────── */
+:root .app-shell .tool-card, :root .method-atlas .atlas-section { border-radius: 3px; box-shadow: none; }
+:root .app-shell .tool-symbol, :root .atlas-symbol {
+  background: transparent; box-shadow: none; border-radius: 2px;
+}
+:root .method-atlas .atlas-index {
+  background-color: transparent; background-image: none;
+  box-shadow: none; border-radius: 0;
+}
+:root .method-atlas .atlas-index::before { content: none; }
+:root .method-atlas .atlas-index-list button[aria-pressed="true"] { background: transparent; }
+:root .method-atlas .atlas-query { box-shadow: none; border-radius: 2px; }
+:root .method-atlas .atlas-section-head { background-image: none; }
+:root .method-atlas .atlas-row.tool-card:hover { background: var(--plate-wash); }
+:root .method-atlas .method-bars { border-radius: 0; }
+:root .method-atlas .method-bars [data-state="available"] { background: var(--plate); }
+
+:root .command-backdrop { background: color-mix(in srgb, #0b121a 58%, transparent); }
+:root .command-palette {
+  background: var(--panel);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-radius: 4px;
+  border-color: var(--border);
+  box-shadow: 0 24px 60px rgb(5 12 19 / 0.28);
+}
+:root .command-palette .command-heading { border-block-start: 2px solid var(--plate); }
+:root .command-palette .command-heading::before { content: none; }
+:root .command-result[aria-selected="true"] { background: var(--plate-wash); }
+:root .command-symbol { background: transparent; border-radius: 2px; }
+
+/* ── Dialogs, toasts, pills ───────────────────────────────────────────────── */
+:root .app-shell .modal, :root .feature-dialog { border-radius: 4px; box-shadow: 0 24px 64px rgb(5 12 19 / 0.3); }
+:root .app-shell .toast { border-radius: 3px; box-shadow: 0 10px 30px rgb(5 12 19 / 0.2); }
+:root .app-shell .status-pill.available, :root .atlas-state-available { box-shadow: none; }
+:root .app-shell .info-strip, :root .tool-center-intro { background-image: none; border-radius: 3px; }
+:root .app-shell .upload-zone { background-image: none; border-radius: 3px; }
+:root .app-shell .upload-zone.dragging { box-shadow: none; border-color: var(--plate); }
+:root .app-shell .upload-symbol { background: var(--plate-wash); box-shadow: none; border-radius: 2px; }
+:root .app-shell .section-heading h2::before { content: none; }
+:root .app-shell .page-heading::after { content: none; }
+
+/* ── Scrollbars and selection ─────────────────────────────────────────────── */
+:root .app-shell :is(.table-scroll, .command-results, .task-logs, .feature-dialog-body, .sidebar nav)::-webkit-scrollbar { width: 10px; height: 10px; }
+:root .app-shell :is(.table-scroll, .command-results, .task-logs, .feature-dialog-body, .sidebar nav)::-webkit-scrollbar-thumb {
+  border-radius: 0; border: 3px solid transparent; background-clip: content-box;
+  background-color: color-mix(in srgb, var(--muted) 30%, transparent);
+}
+::selection { background: var(--plate-wash); color: var(--ink); }
+
+/* ── Navigation: a marked entry, not a glowing pill ──────────────────────── */
+:root .app-shell .nav-item { border-radius: 2px; }
+:root .app-shell .nav-item.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #f4f1ec;
+  font-weight: 600;
+}
+:root .app-shell .nav-item.active::before {
+  background: var(--signal);
+  box-shadow: none;
+  width: 2px; top: 6px; bottom: 6px;
+}
+:root .app-shell .nav-item:hover { background: #212a33; }
+:root .app-shell .brand-symbol { background: transparent; box-shadow: none; color: #d8dfe6; }
+:root .app-shell .sidebar-project { background: transparent; box-shadow: none; border-radius: 2px; }
+:root .app-shell .online-dot[data-online="true"] { background: #63b376; box-shadow: none; }
+:root .app-shell .online-dot { background: var(--signal); }
+
+/* Replay entry for the cover, set quietly under the workspace status. */
+.cover-replay {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 18px; padding: 9px 0; min-height: 36px;
+  background: none; border: 0; border-top: 1px solid #262f38;
+  color: #9ea5ad;
+  font: 400 12px/1.4 var(--font-ui); text-align: left; cursor: pointer;
+}
+.cover-replay:hover { color: #f4f1ec; }
+.cover-replay:focus-visible { outline: 2px solid #8dd2da; outline-offset: 2px; }
