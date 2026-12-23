@@ -1,10 +1,26 @@
 # StructuraLab
 
-**A local-first structural biology workbench for Windows.** Explore a structure in 3D, measure distances and trace exported figures back to the original file.
+**A local-first Windows workbench for traceable structural biology figures and measurements.** Open PDB or mmCIF files in Mol*, measure the distance between two atoms, and revisit the source file, atom selection, and saved 3D view behind an exported figure.
+
+**Status:** `1.1.0-dev.2` source preview for a single user on a local Windows machine. No public installer is included, and the project license has not been finalized.
+
+[Try the bundled 1CRN example](#try-the-bundled-1crn-example) · [中文快速上手](#第一次测距) · [Give feedback](https://github.com/luohao000526-glitch/StructuraLab/issues)
+
+## Try the bundled 1CRN example
+
+1. Use Windows 11 x64, 64-bit CPython 3.12 with venv and pip, Node.js 24 with npm, and Edge or Chrome with WebGL. Clone or extract the source into a new, writable folder. Make sure ports 3000 and 8000 are free.
+2. Run `Setup-StructuraLab.cmd` to install the dependencies and build the app. This step needs internet access. Run `Start-StructuraLab.cmd` to open the workbench.
+3. Open **1CRN 分步引导** (1CRN walkthrough) and follow the prompts to bring in the bundled [1CRN mmCIF](tests/fixtures/1CRN.cif). No separate structure download is needed. For a concrete distance check, select **model 1, chain A, Thr 1 Cα and Thr 2 Cα**. The distance calculated from these deposited coordinates is approximately **3.794 Å**.
+4. Reopen the measurement in **分析任务** (analysis tasks) to review its inputs and result. Save a 3D view and reopen it from the figure record to restore the camera before exporting a PNG.
+5. Run `Stop-StructuraLab.cmd` when you are done. Closing the browser tab does not stop the local services.
+
+When reporting a problem, please include the version, Windows version, steps to reproduce, and expected and actual results in [GitHub Issues](https://github.com/luohao000526-glitch/StructuraLab/issues). Use the public 1CRN example when possible; do not attach private structures or research data.
+
+## 中文简介
 
 StructuraLab 把结构文件、三维视图、计算记录和图片保存在同一个本地项目里。你可以从一份 PDB 或 mmCIF 开始，选中两个原子做测距，再从绘图记录回到当时的模型、镜头和原始文件。
 
-当前版本为 **1.1.0-dev.2**，供单人本机使用。仓库提供开发预览版源码，不含安装包、个人项目或第三方工具的可执行文件。
+当前版本为 **1.1.0-dev.2**，供单人本机使用。仓库提供开发预览版源码，不含安装包、个人项目或第三方工具的可执行文件。项目源码许可尚未确认。
 
 ## 在 Windows 上启动
 
