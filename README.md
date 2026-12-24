@@ -10,7 +10,7 @@
 
 1. Use Windows 11 x64, 64-bit CPython 3.12 with venv and pip, Node.js 24 with npm, and Edge or Chrome with WebGL. Clone or extract the source into a new, writable folder. Make sure ports 3000 and 8000 are free.
 2. Run `Setup-StructuraLab.cmd` to install the dependencies and build the app. This step needs internet access. Run `Start-StructuraLab.cmd` to open the workbench.
-3. Open **1CRN 分步引导** (1CRN walkthrough) and follow the prompts to bring in the bundled [1CRN mmCIF](tests/fixtures/1CRN.cif). No separate structure download is needed. For a concrete distance check, select **model 1, chain A, Thr 1 Cα and Thr 2 Cα**. The distance calculated from these deposited coordinates is approximately **3.794 Å**.
+3. Open **1CRN 分步引导** (1CRN walkthrough) and follow the prompts to bring in the bundled [1CRN mmCIF](tests/fixtures/1CRN.cif). No separate structure download is needed. For a concrete distance check, use **model 1**, select author chain **A** and residue **THR 1**, then choose **N** (backbone nitrogen) for atom A and **CA** (α carbon) for atom B. The expected distance from the deposited coordinates is **1.4980 Å**.
 4. Reopen the measurement in **分析任务** (analysis tasks) to review its inputs and result. Save a 3D view and reopen it from the figure record to restore the camera before exporting a PNG.
 5. Run `Stop-StructuraLab.cmd` when you are done. Closing the browser tab does not stop the local services.
 
@@ -35,7 +35,7 @@ StructuraLab 把结构文件、三维视图、计算记录和图片保存在同�
 
 ## 第一次测距
 
-- **跟着示例做**。打开左侧的「1CRN 分步引导」，按提示导入示例、选择链和残基、指定两个原子，提交测距后查看以 Å 为单位的结果。示例无需远程下载。
+- **跟着示例做**。打开左侧的「1CRN 分步引导」，按提示导入示例，在模型 1 中选择作者链 A、残基 THR 1，将原子 A 选为 N（主链氮）、原子 B 选为 CA（α 碳），提交测距。根据沉积坐标计算的预期结果为 **1.4980 Å**。示例无需远程下载。
 - **使用自己的结构**。进入「项目文件」，点「上传文件」，选择 PDB、mmCIF 或 FASTA。可先用 [1CRN.cif](tests/fixtures/1CRN.cif) 试跑，正确解析后应有 327 个原子。结构文件可打开三维视图，FASTA 可在「序列分析」中查看。
 - **回看和分享**。在「分析任务」查看输入、参数、执行日志和结果。保存三维视图后，可从绘图记录恢复视角，下载 PNG 或带有状态和校验清单的 ZIP。分享前请检查文件名、元数据和图中内容。
 
